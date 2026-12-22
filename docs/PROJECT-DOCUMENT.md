@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Author** | Sabari · [rscube.in](https://rscube.in) |
+| **Author** | Sabari · [sabari@rscube.in](mailto:sabari@rscube.in) |
 | **Version** | 2.0.4 |
 | **Date** | December 2026 |
-| **Status** | Private beta: Windows app and phone web app. Store releases planned. |
+| **Status** | Working app: Windows desktop app and phone web app |
 
 > All screenshots use made-up sample checklists. The source code is private.
 
@@ -29,8 +29,7 @@
 12. [Testing](#12-testing)
 13. [Technology choices and alternatives](#13-technology-choices-and-alternatives)
 14. [Release history](#14-release-history)
-15. [Roadmap](#15-roadmap)
-16. [Glossary](#16-glossary)
+15. [Glossary](#15-glossary)
 
 ---
 
@@ -188,7 +187,7 @@ match /users/{uid}/{document=**} {
 A modified app or someone else's program can't get past this, because the check isn't in the app.
 
 - **The Firebase web settings aren't secrets.** The settings built into both apps only say which project to talk to. Sign-in plus the rules protect the data.
-- **Reminder channels are private by obscurity.** Each account's ntfy channel is a random name; the app tells users to keep it private, because anyone who knows it can read that account's reminders. Moving to Firebase Cloud Messaging (see the roadmap) removes this.
+- **Reminder channels are private by obscurity.** Each account's ntfy channel is a random name; the app tells users to keep it private, because anyone who knows it can read that account's reminders.
 - **No personal data in public.** The public repository contains only documentation and made-up screenshots. Commits use GitHub's private no-reply email address.
 
 ## 11. Challenges we faced and how we solved them
@@ -319,9 +318,9 @@ Browser tests use Playwright to drive the apps the way a person would, and the e
 | Decision | Chosen | Alternatives considered | Why |
 |---|---|---|---|
 | Desktop app | Electron | Native Windows (WinUI/.NET) | Frameless sticky windows, tray and notifications on Windows, and the same note view and sync code as the phone app |
-| Phone app | Installable web app | Native Android and iOS apps first | One codebase for both phones, no store fees or reviews during the beta, instant updates |
+| Phone app | Installable web app | Native Android and iOS apps first | One codebase for both phones, installs from a link, instant updates |
 | Backend | Firebase (Auth, Firestore, Hosting) | Supabase, own server | Real-time sync with an offline cache built in, per-user security rules, a free plan that doesn't pause when idle, no server to run |
-| Phone reminders | ntfy.sh delayed messages | Firebase Cloud Messaging with a scheduler | Exact-time notifications on Android and iPhone without running any server code during the beta |
+| Phone reminders | ntfy.sh delayed messages | A push service plus a server-side scheduler | Exact-time notifications on Android and iPhone without running any server code |
 | Handwriting | Vector strokes on a canvas | Saving images | Crisp at any size, small to sync, mergeable stroke by stroke |
 | Build | esbuild, electron-builder (NSIS) | Webpack, MSIX | Fast, small bundles and a standard Windows installer |
 
@@ -340,15 +339,7 @@ Browser tests use Playwright to drive the apps the way a person would, and the e
 | 2.0.3 | Stray dots ignored by the strike; focus clicks leave no ink |
 | 2.0.4 | Version and credit shown on the laptop and phone |
 
-## 15. Roadmap
-
-- **Friends-and-family beta**, with an in-app feedback button.
-- **Self-updating Windows app**, so testers get fixes without reinstalling.
-- **Account deletion and a privacy notice**, which the app stores require.
-- **Native push notifications** through Firebase Cloud Messaging, replacing ntfy.
-- **Store releases:** Microsoft Store, Google Play (new personal developer accounts must first run a closed test with at least 12 testers for 14 days) and the App Store via TestFlight.
-
-## 16. Glossary
+## 15. Glossary
 
 | Term | Meaning |
 |---|---|
@@ -364,4 +355,4 @@ Browser tests use Playwright to drive the apps the way a person would, and the e
 
 ---
 
-© 2026 Sabari ([rscube.in](https://rscube.in)). All rights reserved.
+© 2026 Sabari. All rights reserved.

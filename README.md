@@ -4,11 +4,11 @@
 
 ![Ink Checklist on a laptop and a phone](docs/images/hero.png)
 
-Created by **Sabari** · [rscube.in](https://rscube.in) · Status: private beta (Windows app + phone web app). Store releases for Windows, Android and iOS are planned.
+Created by **Sabari** · [sabari@rscube.in](mailto:sabari@rscube.in) · A working Windows desktop app and phone web app.
 
 > The screenshots show made-up sample checklists, not real data. The source code is private; see [Source code](#source-code).
 
-**Read the full project document:** [on GitHub](docs/PROJECT-DOCUMENT.md) · [as a PDF](docs/Ink-Checklist-Project-Document.pdf). It covers the architecture, data model, sync, reminders, the phone app, security, 16 challenges we faced and how we solved them, testing and the roadmap.
+**Read the full project document:** [on GitHub](docs/PROJECT-DOCUMENT.md) · [as a PDF](docs/Ink-Checklist-Project-Document.pdf). It covers the architecture, data model, sync, reminders, the phone app, security, 16 challenges we faced and how we solved them, and testing.
 
 ---
 
@@ -100,7 +100,7 @@ sequenceDiagram
 
 **Turning ink into lines.** Strokes are assigned to a line by a vote of their points, allowing for letter tails (g, y, p) that dip into the line below, so a tail never creates a stray checkbox. The strike-through is drawn through the middle 40% of the actual ink, so it crosses the words even when someone writes on the ruled line, and lone specks (an accidental tap) are ignored when working out how long the line is.
 
-**Phone updates that can never half-apply.** In beta, a phone ended up running a mix of old and new files: one cached page plus new code, stuck on "Loading". The fix: every version is cached as one complete set, filled in a single step when it installs. When a new version takes over, open screens reload into it once. Before shipping, I recreated that broken phone state in an automated test and confirmed the update repairs it on the first open.
+**Phone updates that can never half-apply.** In real use, a phone ended up running a mix of old and new files: one cached page plus new code, stuck on "Loading". The fix: every version is cached as one complete set, filled in a single step when it installs. When a new version takes over, open screens reload into it once. Before shipping, I recreated that broken phone state in an automated test and confirmed the update repairs it on the first open.
 
 **Privacy and security.** Firestore rules let a signed-in user read and write only their own `users/{uid}` folder, and Google's servers enforce that, not the app. Reminder channels are random per account. The Firebase web settings inside the apps identify the project but aren't secrets.
 
@@ -111,28 +111,17 @@ sequenceDiagram
 | Area | Choice | Why |
 |---|---|---|
 | Windows app | Electron, HTML canvas, plain JavaScript | Frameless sticky-note windows, tray and notifications on Windows; the note view is shared with the phone app |
-| Phone app | Installable web app with a service worker | One codebase for Android and iPhone, works offline, no store needed during beta |
+| Phone app | Installable web app with a service worker | One codebase for Android and iPhone, works offline, installs from a link |
 | Accounts and sync | Firebase Authentication + Cloud Firestore | Real-time sync with an offline cache, per-user security rules, a generous free tier that doesn't pause when idle |
 | Hosting | Firebase Hosting | Serves the phone app and deploys the security rules in one step |
 | Phone reminders | ntfy.sh delayed messages | Notifications at exact times on Android and iPhone without running a server |
 | Build | esbuild, electron-builder (NSIS installer) | Small bundles and a standard Windows installer |
 | Tests | Playwright (browser and Electron), Node | Real-app end-to-end tests plus fast logic tests |
 
-## Roadmap
-
-- [x] Handwritten checklists with ticks, sub-tasks and reminders on Windows
-- [x] Phone app with sync, offline use and reminders
-- [x] Home list with previews and search
-- [ ] Friends-and-family beta with in-app feedback
-- [ ] Self-updating Windows app
-- [ ] Account deletion and a privacy notice
-- [ ] Microsoft Store, Google Play and App Store releases
-- [ ] Native push notifications through Firebase Cloud Messaging
-
 ## Source code
 
-The source code is kept in a private repository while the app is prepared for store release. I'm happy to walk through it in an interview or share access for collaboration. Contact me through [rscube.in](https://rscube.in).
+The source code is kept in a private repository. I'm happy to walk through it in an interview or share access for collaboration. Contact: [sabari@rscube.in](mailto:sabari@rscube.in).
 
 ## License
 
-© 2026 Sabari ([rscube.in](https://rscube.in)). All rights reserved. See [LICENSE](LICENSE).
+© 2026 Sabari. All rights reserved. See [LICENSE](LICENSE).
